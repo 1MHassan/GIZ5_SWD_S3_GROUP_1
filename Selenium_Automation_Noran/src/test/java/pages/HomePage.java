@@ -8,7 +8,7 @@ public class HomePage {
     WebDriver driver;
     By signupLoginLink = By.xpath("//a[contains(text(),'Signup / Login')]");
     By loggedInAs = By.xpath("//a[contains(.,'Logged in as')]");
-    By logoutLink = By.cssSelector("a[href='/logout']"); // الإضافة بتاعتك
+    By logoutLink = By.cssSelector("a[href='/logout']"); 
     String expectedLoggedInText = "Logged in as Noran";
 
     public HomePage(WebDriver driver) {
