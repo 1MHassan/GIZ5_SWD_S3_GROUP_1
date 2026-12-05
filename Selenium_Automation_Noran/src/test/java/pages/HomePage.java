@@ -8,6 +8,7 @@ public class HomePage {
     WebDriver driver;
     By signupLoginLink = By.xpath("//a[contains(text(),'Signup / Login')]");
     By loggedInAs = By.xpath("//a[contains(.,'Logged in as')]");
+    By logoutLink = By.cssSelector("a[href='/logout']"); // الإضافة بتاعتك
     String expectedLoggedInText = "Logged in as Noran";
 
     public HomePage(WebDriver driver) {
@@ -25,5 +26,14 @@ public class HomePage {
 
     public String getExpectedLoggedInText() {
         return expectedLoggedInText;
+    }
+
+    public SignupLoginPage clickLogout() {
+        driver.findElement(logoutLink).click();
+        return new SignupLoginPage(driver);
+    }
+
+    public boolean isLoginButtonDisplayed() {
+        return !driver.findElements(signupLoginLink).isEmpty();
     }
 }

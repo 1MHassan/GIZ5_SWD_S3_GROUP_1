@@ -23,6 +23,7 @@ public class BaseTest {
     public void setUp() {
         driver = new EdgeDriver();
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(java.time.Duration.ofSeconds(10));
         homePage = new HomePage(driver);
     }
 
@@ -33,7 +34,7 @@ public class BaseTest {
 
     @AfterMethod
     public void logOut() {
-        driver.manage().deleteAllCookies(); // so the next test starts logged out
+        driver.manage().deleteAllCookies();
     }
 
     @AfterClass

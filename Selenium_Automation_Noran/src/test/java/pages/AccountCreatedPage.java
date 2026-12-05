@@ -33,8 +33,7 @@ public class AccountCreatedPage {
         driver.findElement(continueButton).click();
 
         // the site sometimes shows an ad
-        new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(d -> !d.getCurrentUrl().endsWith("account_created"));
+        new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> !d.getCurrentUrl().endsWith("account_created"));
         if (driver.getCurrentUrl().contains("google_vignette")) {
             driver.get("https://automationexercise.com/");
         }
