@@ -2,6 +2,10 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class HomePage {
 
@@ -20,11 +24,13 @@ public class HomePage {
         driver.findElement(signupLoginLink).click();
         return new SignupLoginPage(driver);
     }
-
     public ProductsPage goToProductsPage() {
-        driver.findElement(productsLink).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(productsLink)))
+                .click();
         return new ProductsPage(driver);
     }
+
 
 
     public String getActualLoggedInText() {
