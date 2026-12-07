@@ -1,8 +1,11 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class AccountInfoPage {
 
@@ -30,12 +33,32 @@ public class AccountInfoPage {
         this.driver = driver;
     }
 
+    private void safeClick(By locator) {
+        WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.presenceOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});" +
+                        "document.querySelectorAll('iframe[id^=\"aswift_\"], .adsbygoogle').forEach(el => el.style.display='none');",
+                element
+        );
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(element))
+                    .click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
+    }
+
     public void selectTitleMrs() {
-        driver.findElement(titleMrs).click();
+        safeClick(titleMrs);
     }
 
     public void enterPassword(String pass) {
-        driver.findElement(password).sendKeys(pass);
+        WebElement passField = new WebDriverWait(driver, Duration.ofSeconds(12))
+                .until(ExpectedConditions.visibilityOfElementLocated(password));
+        passField.clear();
+        passField.sendKeys(pass);
     }
 
     public void selectDateOfBirth(String day, String month, String year) {
@@ -45,11 +68,11 @@ public class AccountInfoPage {
     }
 
     public void checkNewsletter() {
-        driver.findElement(newsletter).click();
+        safeClick(newsletter);
     }
 
     public void checkSpecialOffers() {
-        driver.findElement(specialOffers).click();
+        safeClick(specialOffers);
     }
 
     public void fillAddressInformation(String first, String last, String companyName, String addr1,
@@ -68,7 +91,7 @@ public class AccountInfoPage {
     }
 
     public AccountCreatedPage clickCreateAccount() {
-        driver.findElement(createAccountButton).click();
+        safeClick(createAccountButton);
         return new AccountCreatedPage(driver);
     }
 }

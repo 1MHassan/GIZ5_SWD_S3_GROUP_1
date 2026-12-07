@@ -1,7 +1,6 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -20,10 +19,28 @@ public class HomePage {
         this.driver = driver;
     }
 
+    private void safeClick(By locator) {
+        WebElement element = new WebDriverWait(driver, Duration.ofSeconds(12))
+                .until(ExpectedConditions.presenceOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});" +
+                        "document.querySelectorAll('iframe[id^=\"aswift_\"], .adsbygoogle').forEach(el => el.style.display='none');",
+                element
+        );
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(6))
+                    .until(ExpectedConditions.elementToBeClickable(element))
+                    .click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
+    }
+
     public SignupLoginPage goToSignupLoginPage() {
-        driver.findElement(signupLoginLink).click();
+        safeClick(signupLoginLink);
         return new SignupLoginPage(driver);
     }
+
     public ProductsPage goToProductsPage() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(productsLink)))
@@ -31,10 +48,10 @@ public class HomePage {
         return new ProductsPage(driver);
     }
 
-
-
     public String getActualLoggedInText() {
-        return driver.findElement(loggedInAs).getText();
+        return new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(loggedInAs))
+                .getText();
     }
 
     public String getExpectedLoggedInText() {
@@ -42,7 +59,7 @@ public class HomePage {
     }
 
     public SignupLoginPage clickLogout() {
-        driver.findElement(logoutLink).click();
+        safeClick(logoutLink);
         return new SignupLoginPage(driver);
     }
 
