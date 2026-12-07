@@ -11,7 +11,7 @@ public class RegistrationTest extends BaseTest {
     }
 
     // TC_REG_01 - Register with all fields
-    @Test
+    @Test(priority = 1)
     public void TC_Reg01() {
         signupLoginPage = homePage.goToSignupLoginPage();
         accountInfoPage = signupLoginPage.signup("Noran", uniqueEmail());
@@ -33,7 +33,7 @@ public class RegistrationTest extends BaseTest {
     }
 
     // TC_REG_07 - Invalid Characters In Zipcode And Mobile
-    @Test
+    @Test(priority = 2)
     public void TC_Reg07() {
         signupLoginPage = homePage.goToSignupLoginPage();
         accountInfoPage = signupLoginPage.signup("Noran", uniqueEmail());

@@ -1,7 +1,14 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class SignupLoginPage {
 
@@ -19,10 +26,27 @@ public class SignupLoginPage {
         this.driver = driver;
     }
 
+    private void safeClick(By locator) {
+        WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.presenceOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});" +
+                        "document.querySelectorAll('iframe[id^=\"aswift_\"], .adsbygoogle').forEach(el => el.style.display='none');",
+                element
+        );
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(element))
+                    .click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
+    }
+
     public AccountInfoPage signup(String name, String email) {
         driver.findElement(signupName).sendKeys(name);
         driver.findElement(signupEmail).sendKeys(email);
-        driver.findElement(signupButton).click();
+        safeClick(signupButton);
         return new AccountInfoPage(driver);
     }
 
@@ -35,7 +59,7 @@ public class SignupLoginPage {
     }
 
     public HomePage clickOnLogin() {
-        driver.findElement(loginButton).click();
+        safeClick(loginButton);
         return new HomePage(driver);
     }
 }

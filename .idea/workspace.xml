@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ada92641-9211-4e55-ace7-c2d2224678c0" name="Changes" comment="Add cart tests" />
+    <list default="true" id="ada92641-9211-4e55-ace7-c2d2224678c0" name="Changes" comment="Add cart tests">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/baseTest/BaseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/baseTest/BaseTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/AccountInfoPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/AccountInfoPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/HomePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/ProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/ProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/SignupLoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/pages/SignupLoginPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/tests/RegistrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Selenium_Automation_Noran/src/test/java/tests/RegistrationTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,23 +21,22 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "malakzain101"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;malakzain101&quot;
   }
-}]]></component>
+}</component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
-    "url": "https://github.com/1MHassan/GIZ5_SWD_S3_GROUP_1.git",
-    "accountId": "72306340-4443-4923-b483-77f6f0ab3ce5"
+    "url": "https://github.com/seiiftarek/GIZ5_SWD_S3_GROUP_1.git",
+    "accountId": "53ce1924-3551-437f-ae07-70172f572e89"
   }
 }]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="3N4NXmH2Ug79f2rUIlYbGjBuEap" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -38,11 +45,126 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "TestNG.CartTest.TC_CART_003_ConfirmationMessageAfterAddToCart.executor": "Run",
+    "TestNG.CartTest.TC_CART_006_AddToCartButtonChangesToRemoveFromCart.executor": "Run",
+    "TestNG.CartTest.executor": "Run",
+    "TestNG.LoginTest.TC_LOG_12_VerifySessionNotAccessibleAfterLogoutBack.executor": "Run",
+    "TestNG.LoginTest.executor": "Run",
+    "TestNG.RegistrationTest.TC_Reg01.executor": "Run",
+    "TestNG.RegistrationTest.TC_Reg07.executor": "Run",
+    "TestNG.RegistrationTest.executor": "Run",
+    "TestNG.tests.executor": "Run",
     "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/FuJITSU/IdeaProjects/GIZ5_SWD_S3_GROUP_1/Selenium_Automation_Noran/pom.xml"
   }
 }]]></component>
+  <component name="RunManager" selected="TestNG.tests">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="CartTest" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AutomationExerciseTests" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.CartTest" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="LoginTest" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AutomationExerciseTests" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.LoginTest" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RegistrationTest" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AutomationExerciseTests" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.RegistrationTest" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RegistrationTest.TC_Reg07" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AutomationExerciseTests" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.RegistrationTest" />
+      <option name="METHOD_NAME" value="TC_Reg07" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="tests" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AutomationExerciseTests" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="TEST_OBJECT" value="PACKAGE" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="TestNG.tests" />
+        <item itemvalue="TestNG.RegistrationTest" />
+        <item itemvalue="TestNG.LoginTest" />
+        <item itemvalue="TestNG.CartTest" />
+        <item itemvalue="TestNG.RegistrationTest.TC_Reg07" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
